@@ -94,13 +94,7 @@ export default function Navbar() {
                     aria-expanded={mobileDropdownId === item.id}
                   >
                     <span>{item.title}</span>
-                    <span
-                      className={`material-symbols-outlined text-lg transition-transform duration-200 ${
-                        mobileDropdownId === item.id ? "rotate-180" : ""
-                      }`}
-                    >
-                      expand_more
-                    </span>
+                    <ChevronIcon open={mobileDropdownId === item.id} />
                   </button>
 
                   {mobileDropdownId === item.id && (
@@ -197,13 +191,7 @@ function NavItem({ item, isActive }) {
           aria-haspopup="true"
         >
           <span>{item.title}</span>
-          <span
-            className={`material-symbols-outlined text-base leading-none transition-transform duration-200 ${
-              dropdownOpen ? "rotate-180" : ""
-            }`}
-          >
-            expand_more
-          </span>
+          <ChevronIcon open={dropdownOpen} />
         </button>
 
         {dropdownOpen && (
@@ -236,5 +224,22 @@ function NavItem({ item, isActive }) {
         {item.title}
       </Link>
     </li>
+  );
+}
+
+function ChevronIcon({ open }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      aria-hidden="true"
+      className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${
+        open ? "rotate-180" : ""
+      }`}
+    >
+      <path strokeLinecap="round" strokeLinejoin="round" d="M5 7.5l5 5 5-5" />
+    </svg>
   );
 }
