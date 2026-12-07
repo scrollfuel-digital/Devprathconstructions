@@ -6,7 +6,18 @@
 export const NAV_LINKS = [
   { id: 1, title: "Home", path: "/" },
   { id: 2, title: "About", path: "/about-us" },
-  { id: 3, title: "Projects", path: "/projects" },
+  {
+    id: 3,
+    title: "Projects",
+    path: "/projects",
+    children: [
+      {
+        id: "p-mangalmurti",
+        title: "Mangalmurti Residency",
+        path: "/project/mangalmurti-residency",
+      },
+    ],
+  },
   { id: 5, title: "Blog", path: "/blog" },
 ];
 

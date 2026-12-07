@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import lobbyImg from '../../../assets/Project/hero.jpeg';
+import lobbyImg from '../../../assets/Project/hero.png';
 import poolDeckImg from '../../../assets/Township Features/Pool_deck (1).jpg';
 import clubhouseImg from '../../../assets/Township Features/Clubhouse_view.jpg';
 
