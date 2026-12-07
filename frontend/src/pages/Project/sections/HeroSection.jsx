@@ -1,11 +1,12 @@
 import React from "react";
 import projectHeroVideo from "../../../assets/videos/Reception_Devprath.mp4";
-
+import hero_poster from "../../../assets/Project/hero.png";
 const HeroSection = () => {
   return (
     <section className="relative w-full h-screen min-h-[500px] overflow-hidden">
       <video
         src={projectHeroVideo}
+        poster={hero_poster}
         autoPlay
         loop
         muted
