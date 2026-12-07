@@ -13,7 +13,7 @@ export const NAV_LINKS = [
     children: [
       {
         id: "p-mangalmurti",
-        title: "Mangalmurti Residency",
+        title: "Mangalmurti Residency Project",
         path: "/project/mangalmurti-residency",
       },
     ],
