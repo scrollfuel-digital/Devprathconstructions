@@ -52,13 +52,13 @@ export const HeroSection = () => {
         >
           <div className="inline-block overflow-hidden  text-white hero-showup">
             <h2 className="inline-block italic font-black tracking-wide">
-              Thoughtfully Planned Residences.
+            Affordable & Mid Segment
             </h2>
           </div>
           <br />
           <div className="inline-block overflow-hidden text-white hero-reveal">
             <h2 className="inline-block  font-black hero-slidein tracking-wide">
-              Crafted for Modern Living.
+              2 & 3 BHK Flats
             </h2>
           </div>
         </h2>

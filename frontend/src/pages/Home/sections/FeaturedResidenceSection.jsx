@@ -29,13 +29,14 @@ export const FeaturedProjectSection = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 border-b border-black/15 pb-8">
           <ScrollReveal>
             <span className="arch-eyebrow mb-2">
-              Featured Development
+              FEATURED RESIDENTIAL PROJECT
             </span>
-            <h2 className="text-4xl sm:text-6xl lg:text-7xl">
-              Mangalmurti{" "}
+            <h2 className="text-xl sm:text-xl lg:text-xl">
+              Mangalmurti  Residency - {" "}
               <span className="font-bold text-brand-maroon">
-                Residency
+               2 BHK Flats in Nagpur
               </span>
+
             </h2>
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center border border-brand-maroon/30 bg-brand-maroon/5 px-3 py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.15em] text-brand-maroon">
@@ -113,7 +114,12 @@ export const FeaturedProjectSection = () => {
               </h3> */}
               <ScrollReveal>
                 <p className="font-body text-sm text-justify !text-text-light !font-semibold leading-relaxed">
-                  Mangalmurti Residency is a residential project by Devprath Constructions LLP offering thoughtfully designed homes for modern families. Crafted with contemporary architecture and efficient layouts, every apartment provides spacious living areas, excellent natural light, ventilation, and premium finishes.
+                  Looking for a 2 or 3 BHK flat in Nagpur? Mangalmurti Residency by Devprath Constructions LLP offers thoughtfully
+                  designed residential apartments at Parsodi, Wardha Road, Nagpur.
+                  Designed for modern family living, this residential project features contemporary architecture, spacious living areas,
+                  well-planned layouts and quality finishes. If you are searching for a 2 or 3 BHK flat in Nagpur, Mangalmurti
+                  Residency brings together comfortable living spaces with essential lifestyle amenities and convenient connectivity to key destinations.
+                  Explore the project to discover its apartment details, amenities, floor plans and location.
                 </p>
               </ScrollReveal>
             </motion.div>

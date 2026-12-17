@@ -73,9 +73,19 @@ export default function DevprathAbout() {
                 Devprath Construction LLP
               </span>
             </h2>
+            <h4 className="mb-5 font-display text-xl font-semibold leading-none tracking-tight text-text-dark sm:text-2xl">
+              Trusted Real Estate Developer in Nagpur
+            </h4>
             <p className="mx-auto mt-5 font-sans text-sm text-justify font-bold leading-relaxed text-text-light sm:mt-10 text-pretty">
-              Located in central Nagpur, we combine modern architecture with everyday comfort. Our homes are carefully designed to provide a quality lifestyle. We bring together years of professional experience and a strong promise to build projects that families are truly proud to live&nbsp;in.
-            </p>
+              Devprath Constructions LLP is a Nagpur-based construction and real estate development company committed to
+              delivering quality residential spaces with modern architecture and thoughtful planning.
+              Looking for a 2 or 3 BHK flat in Nagpur? Discover Mangalmurti Residency Series, offering thoughtfully designed homes for
+              families seeking comfort, convenience and a better lifestyle. If you are searching for a 2 or 3 BHK flat in Nagpur,
+              Mangalmurti Residency at Parsodi, Wardha Road, brings together contemporary living spaces, quality construction
+              and convenient connectivity to key locations across the city.
+              With a focus on quality, functionality and customer satisfaction, Devprath Constructions aims to make homeownership
+              a rewarding experience.
+              </p>
           </div>
         </ScrollReveal>
 

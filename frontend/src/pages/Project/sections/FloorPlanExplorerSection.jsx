@@ -52,12 +52,12 @@ export default function FloorPlanExplorerSection() {
 
           {/* Editorial Opener Block with Balanced Vertical Rhythm */}
           <ScrollReveal>
-            <div className="max-w-3xl">
+            <div className="max-w-7xl">
               <span className="arch-eyebrow mb-3 sm:mb-4">
                 Carefully Planned Micro-Township
               </span>
               <h2 className="text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] mb-5 sm:mb-6">
-                Phases &amp; <span className="font-bold text-brand-primary">Living Spaces.</span>
+                 2 BHK Flats in <span className="font-bold text-brand-primary">Wardha Road, Nagpur</span>
               </h2>
               {/* <p className="text-base sm:text-lg text-muted font-light leading-relaxed"> */}
               <p className="mx-auto mt-5 font-sans text-sm text-justify font-bold leading-relaxed text-text-light sm:mt-10 text-pretty">
