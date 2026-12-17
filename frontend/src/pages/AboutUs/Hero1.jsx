@@ -52,7 +52,8 @@ export default function Hero() {
           className="mt-5 w-full"
         >
           <h1 className="mx-auto max-w-[1250px] font-display text-4xl font-black uppercase leading-[1.08] tracking-tight text-gold sm:text-5xl md:text-6xl lg:text-7xl xl:text-[82px]">
-            A Foundation of Trust. A Commitment to Quality.
+           Building Trust as a Leading <br />
+           <span className="font-bold text-gold text-3xl">  Real Estate Developer in Nagpur</span> 
           </h1>
         </motion.div>
 
@@ -61,12 +62,15 @@ export default function Hero() {
           initial="hidden"
           animate="visible"
           custom={3}
-          className="mt-5 max-w-3xl sm:mt-7"
+          className="mt-5 max-w-6xl sm:mt-7"
         >
-          <p className="font-body text-sm leading-[1.9] text-[#5E5548] sm:text-base md:text-lg">
-            Founded in 2018, Devprath Constructions LLP is built on over 15
-            years of construction industry experience, delivering residential
-            projects rooted in integrity, commitment, and quality.
+          <p className="mx-auto mt-5 font-sans text-sm text-justify font-bold leading-relaxed text-text-light sm:mt-10 text-pretty">
+           Established in 2018, Devprath Constructions LLP is a Nagpur-based construction and real estate development
+company backed by over 15 years of experience in the construction industry. We are committed to creating quality
+residential spaces with a focus on thoughtful planning, modern architecture and lasting value.
+With a strong commitment to quality, transparency and customer satisfaction, we aim to make homeownership a
+rewarding experience. Our residential development, Mangalmurti Residency at Parsodi, Wardha Road, Nagpur,
+reflects our approach towards comfortable living and well-planned homes
           </p>
         </motion.div>
 

@@ -122,12 +122,12 @@ export function AboutIntro() {
 
                         <div
                             lang="en"
-                            className="space-y-3.5 sm:space-y-4"
+                            className="space-y-3.5 sm:space-y-4 "
                         >
                             {/* Paragraph 1: Editorial Lead */}
                             <p
                                 style={{ textAlign: "justify", textJustify: "inter-word", hyphens: "auto", WebkitHyphens: "auto" }}
-                                className="font-sans text-sm sm:text-[15px] text-justify leading-relaxed text-text-light font-medium text-pretty break-words hyphens-auto"
+                                className="mx-auto mt-5 font-sans text-sm text-justify font-bold leading-relaxed text-text-light sm:mt-10 text-pretty"
                             >
                                 Devprath Constructions LLP is a partnership firm led by Mr. Hemal Nadiyana and Mr. Sunil Patil — friends and professional partners for over 20 years, bringing 15 years of construction industry expertise to every project.
                             </p>
@@ -135,14 +135,14 @@ export function AboutIntro() {
                             {/* Paragraphs 2 & 3: Architectural Journey Block */}
                             <p
                                 style={{ textAlign: "justify", textJustify: "inter-word", hyphens: "auto", WebkitHyphens: "auto" }}
-                                className="font-sans text-sm sm:text-[15px] text-justify font-medium leading-relaxed text-text-light text-pretty break-words hyphens-auto"
-                            >
-                                Mr. Hemal Nadiyana, founder of Devang Developers, and Mr. Sunil Patil jointly founded V4 Developers in 2005, going on to deliver several landmark projects across Nagpur with strong customer trust and recognition.
+                                        className="mx-auto mt-5 font-sans text-sm text-justify font-bold leading-relaxed text-text-light sm:mt-10 text-pretty"
+                                    >
+                                    Mr. Hemal Nadiyana, founder of Devang Developers, and Mr. Sunil Patil jointly founded V4 Developers in 2005, going on to deliver several landmark projects across Nagpur with strong customer trust and recognition.
                             </p>
 
                             <p
                                 style={{ textAlign: "justify", textJustify: "inter-word", hyphens: "auto", WebkitHyphens: "auto" }}
-                                className="font-sans text-sm sm:text-[15px] text-justify font-medium leading-relaxed text-text-light text-pretty break-words hyphens-auto"
+                                className="mx-auto mt-5 font-sans text-sm text-justify font-bold leading-relaxed text-text-light sm:mt-10 text-pretty"
                             >
                                 In 2018, the duo founded Devprath Constructions LLP (registered 28th November 2018) to focus on township developments, bringing innovative, high-quality communities to Nagpur&apos;s real estate market.
                             </p>
@@ -150,7 +150,7 @@ export function AboutIntro() {
                             {/* Paragraph 4: Trust & Ethos */}
                             <p
                                 style={{ textAlign: "justify", textJustify: "inter-word", hyphens: "auto", WebkitHyphens: "auto" }}
-                                className="font-sans text-sm sm:text-[15px] text-justify font-medium leading-relaxed text-text-light text-pretty break-words pt-0.5 hyphens-auto"
+                                className="mx-auto mt-5 font-sans text-sm text-justify font-bold leading-relaxed text-text-light sm:mt-10 text-pretty"
                             >
                                 Built on integrity, commitment, and hard work, Devprath Constructions LLP has earned the trust of hundreds of homeowners across Nagpur.
                             </p>
