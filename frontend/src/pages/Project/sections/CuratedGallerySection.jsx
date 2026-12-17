@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import lobbyImg from '../../../assets/Project/hero.jpeg';
+import lobbyImg from '../../../assets/Project/hero.png';
 import poolDeckImg from '../../../assets/Township Features/Pool_deck (1).jpg';
 import clubhouseImg from '../../../assets/Township Features/Clubhouse_view.jpg';
 
@@ -8,7 +8,7 @@ export const GALLERY_ITEMS = [
   {
     id: 'entrance-lobby',
     title: 'Double-Height Entrance Lobby',
-    category: 'Common Arrival Sanctuary · Wing A & B Portico',
+    category: 'Common Arrival Sanctuary · Wing B & C Portico',
     image: lobbyImg,
     aspect: 'col-span-12 md:col-span-6 aspect-[16/9]',
   },

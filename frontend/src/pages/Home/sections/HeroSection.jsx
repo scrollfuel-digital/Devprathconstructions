@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import heroVideo from "../../../assets/videos/home_page_hero.mp4";
 import heroposter from "../../../assets/home page/home_hero-poster.png";
-export const HeroSection = () => {
+export const    HeroSection = () => {
   const videoRef = useRef(null);
   const lastTimeRef = useRef(0);
   const [cycleKey, setCycleKey] = useState(0);

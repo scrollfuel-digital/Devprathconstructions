@@ -33,6 +33,7 @@ const AppRoutes = () => {
       <Route path="/aboutus" element={<AboutUs />} />
 
       <Route path="/project" element={<Project />} />
+      <Route path="/project/mangalmurti-residency" element={<Project />} />
       <Route path="/projects" element={<Project />} />
 
       <Route path="/completed-projects" element={<Navigate to="/projects" replace />} />
