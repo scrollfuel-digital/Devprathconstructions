@@ -80,8 +80,7 @@ export default function DevprathAbout() {
               Devprath Constructions LLP is a Nagpur-based construction and real estate development company committed to
               delivering quality residential spaces with modern architecture and thoughtful planning.
               Looking for a 2 or 3 BHK flat in Nagpur? Discover Mangalmurti Residency Series, offering thoughtfully designed homes for
-              families seeking comfort, convenience and a better lifestyle. If you are searching for a 2 or 3 BHK flat in Nagpur,
-              Mangalmurti Residency at Parsodi, Wardha Road, brings together contemporary living spaces, quality construction
+              families seeking comfort, convenience and a better lifestyle. Its brings together contemporary living spaces, quality construction
               and convenient connectivity to key locations across the city.
               With a focus on quality, functionality and customer satisfaction, Devprath Constructions aims to make homeownership
               a rewarding experience.
