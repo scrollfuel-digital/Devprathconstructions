@@ -1,124 +1,66 @@
+/**
+ * prerender.mjs
+ * Injects per-page SEO tags directly into the built index.html.
+ * No browser / Puppeteer — works on Vercel and any CI environment.
+ */
 
-import puppeteer from "puppeteer";
-import { spawn } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 
-const BASE_URL = "http://127.0.0.1:4173";
+const distPath = path.resolve("dist");
+const BASE_URL = "https://www.devprathconstructions.com";
 
-// No trailing slashes — must match seoData.js keys exactly
-const routes = [
-    "/",
-    "/about-us",
-    "/project/mangalmurti-residency",
-    "/blog"
+const pages = [
+    {
+        outDir: ".",
+        title: "Real Estate Developer in Nagpur | Devprath Constructions",
+        description: "Looking for 2 BHK flats in Nagpur? Explore Mangalmurti Residency by Devprath Constructions at Parsodi, Wardha Road. Discover your ideal home.",
+        canonical: `${BASE_URL}/`,
+    },
+    {
+        outDir: "about-us",
+        title: "About Us | Real Estate Developer in Nagpur – Devprath",
+        description: "Learn about Devprath Constructions LLP, a Nagpur-based real estate developer established in 2018, committed to quality residential construction.",
+        canonical: `${BASE_URL}/about-us/`,
+    },
+    {
+        outDir: "project/mangalmurti-residency",
+        title: "Affordable 2 BHK Flats in Wardha Road, Nagpur | Mangalmurti Residency",
+        description: "Explore premium 2 BHK flats at Mangalmurti Residency, Parsodi, Wardha Road, Nagpur by Devprath Constructions LLP. View project details and enquire today.",
+        canonical: `${BASE_URL}/project/mangalmurti-residency/`,
+    },
+    {
+        outDir: "blog",
+        title: "Real Estate Blogs in Nagpur | Devprath Constructions",
+        description: "Read real estate blogs by Devprath Constructions. Explore guides on buying 2 BHK flats, residential properties, home ownership and real estate in Nagpur.",
+        canonical: `${BASE_URL}/blog/`,
+    },
 ];
 
-const distPath = path.resolve("dist");
+const template = await fs.readFile(path.join(distPath, "index.html"), "utf-8");
 
-const server = spawn(
-    "npx",
-    ["vite", "preview", "--host", "127.0.0.1", "--port", "4173", "--strictPort"],
-    {
-        stdio: "inherit",
-        shell: process.platform === "win32",
-        detached: process.platform !== "win32"
-    }
-);
-
-let browser;
-
-async function waitForServer(url, timeout = 30000) {
-    const start = Date.now();
-    while (Date.now() - start < timeout) {
-        try {
-            const res = await fetch(url);
-            if (res.ok) return;
-        } catch {
-            // not ready yet
-        }
-        await new Promise((r) => setTimeout(r, 500));
-    }
-    throw new Error("Vite preview server did not start.");
+function injectSEO(html, { title, description, canonical }) {
+    return html
+        .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+        .replace(/<meta name="description"[^>]*\/>/, `<meta name="description" content="${description}" />`)
+        .replace(/<link rel="canonical"[^>]*\/>/, `<link rel="canonical" href="${canonical}" />`)
+        .replace(/<meta property="og:title"[^>]*\/>/, `<meta property="og:title" content="${title}" />`)
+        .replace(/<meta property="og:description"[^>]*\/>/, `<meta property="og:description" content="${description}" />`)
+        .replace(/<meta property="og:url"[^>]*\/>/, `<meta property="og:url" content="${canonical}" />`)
+        .replace(/<meta name="twitter:title"[^>]*\/>/, `<meta name="twitter:title" content="${title}" />`)
+        .replace(/<meta name="twitter:description"[^>]*\/>/, `<meta name="twitter:description" content="${description}" />`);
 }
 
-async function prerender() {
-    try {
-        await waitForServer(BASE_URL);
+for (const page of pages) {
+    const outputDir = path.join(distPath, page.outDir);
+    await fs.mkdir(outputDir, { recursive: true });
 
-        browser = await puppeteer.launch({ headless: true });
+    const html = injectSEO(template, page);
+    await fs.writeFile(path.join(outputDir, "index.html"), html, "utf-8");
 
-        for (const route of routes) {
-            console.log(`Prerendering: ${route}`);
-
-            const page = await browser.newPage();
-
-            await page.goto(`${BASE_URL}${route}`, {
-                waitUntil: "networkidle0",
-                timeout: 60000
-            });
-
-            // Give React's useEffect time to update SEO tags after render
-            await new Promise((r) => setTimeout(r, 1500));
-
-            // Verify the correct SEO was applied before saving
-            const canonical = await page.$eval(
-                'link[rel="canonical"]',
-                (el) => el.getAttribute("href")
-            ).catch(() => "");
-
-            const title = await page.title();
-
-            console.log(`  title: ${title}`);
-            console.log(`  canonical: ${canonical}`);
-
-            const html = await page.content();
-            await page.close();
-
-            // Pretty-print the HTML so view-source is readable
-            const formatted = html
-                .replace(/></g, ">\n<")
-                .replace(/<head>/i, "<head>\n")
-                .replace(/<\/head>/i, "\n</head>")
-                .replace(/<body/i, "\n<body")
-                .replace(/<\/body>/i, "\n</body>");
-
-            const outputDir =
-                route === "/"
-                    ? distPath
-                    : path.join(distPath, route.slice(1));
-
-            await fs.mkdir(outputDir, { recursive: true });
-
-            await fs.writeFile(
-                path.join(outputDir, "index.html"),
-                formatted,
-                "utf-8"
-            );
-
-            console.log(`  ✓ Generated: ${path.join(outputDir, "index.html")}`);
-        }
-
-        console.log("\nSEO prerendering completed successfully.");
-    } catch (error) {
-        console.error("Prerendering failed:", error);
-        process.exitCode = 1;
-    } finally {
-        if (browser) await browser.close();
-
-        try {
-            if (process.platform === "win32") {
-                spawn("taskkill", ["/pid", String(server.pid), "/f", "/t"], { shell: true });
-            } else {
-                process.kill(-server.pid, "SIGKILL");
-            }
-        } catch {
-            server.kill("SIGKILL");
-        }
-
-        await new Promise((r) => setTimeout(r, 500));
-        process.exit(process.exitCode ?? 0);
-    }
+    console.log(`✓ ${page.outDir === "." ? "/" : "/" + page.outDir + "/"}`);
+    console.log(`    title: ${page.title}`);
+    console.log(`    canonical: ${page.canonical}`);
 }
 
-prerender();
+console.log("\nSEO prerendering completed.");
