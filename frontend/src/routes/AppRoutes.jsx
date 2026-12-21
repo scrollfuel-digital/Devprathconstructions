@@ -28,20 +28,20 @@ const AppRoutes = () => {
     <Routes>
       <Route path="/" element={<Home />} />
 
-      <Route path="/about" element={<Navigate to="/about-us" replace />} />
-      <Route path="/about-us" element={<AboutUs />} />
+      <Route path="/about" element={<Navigate to="/about-us/" replace />} />
+      <Route path="/about-us/" element={<AboutUs />} />
       <Route path="/aboutus" element={<AboutUs />} />
 
       <Route path="/project" element={<Project />} />
-      <Route path="/project/mangalmurti-residency" element={<Project />} />
-      <Route path="/projects" element={<Project />} />
+      <Route path="/project/mangalmurti-residency/" element={<Project />} />
+      <Route path="/projects/" element={<Project />} />
 
       <Route path="/completed-projects" element={<Navigate to="/projects" replace />} />
       <Route path="/completed-project" element={<Navigate to="/projects" replace />} />
 
-      <Route path="/blog" element={<Blog />} />
-      <Route path="/blog/:slug" element={<BlogDetail />} />
-      <Route path="/contact" element={<Contact />} />
+      <Route path="/blog/" element={<Blog />} />
+      <Route path="/blog/:slug/" element={<BlogDetail />} />
+      <Route path="/contact/" element={<Contact />} />
 
       {/* Admin Portal Routes */}
       <Route path="/resource/admin" element={<AdminPortal />} />

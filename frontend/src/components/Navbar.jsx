@@ -11,23 +11,19 @@ export default function Navbar() {
 
   const isLinkActive = (path) => {
     if (path === "/") return pathname === "/";
-
-    if (path === "/about-us") {
-      return ["/about-us", "/aboutus"].includes(pathname);
+    // Normalize both sides to compare without trailing slash
+    const norm = (p) => p.replace(/\/+$/, "");
+    if (norm(path) === "/about-us") {
+      return ["/about-us", "/about-us/", "/aboutus"].includes(pathname);
     }
-
-    if (path === "/projects" || path === "/project") {
+    if (norm(path) === "/projects" || norm(path) === "/project") {
       return (
-        [
-          "/projects",
-          "/project",
-          "/completed-projects",
-          "/completed-project",
-        ].includes(pathname) || pathname.startsWith("/project/")
+        ["/projects", "/projects/", "/project", "/project/",
+          "/completed-projects", "/completed-project"].includes(pathname) ||
+        pathname.startsWith("/project/")
       );
     }
-
-    return pathname === path;
+    return norm(pathname) === norm(path);
   };
 
   return (
