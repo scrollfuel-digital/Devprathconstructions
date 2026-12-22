@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import heroVideo from "../../../assets/videos/home_page_hero.mp4";
 import heroposter from "../../../assets/home page/home_hero-poster.png";
-export const    HeroSection = () => {
+export const HeroSection = () => {
   const videoRef = useRef(null);
   const lastTimeRef = useRef(0);
   const [cycleKey, setCycleKey] = useState(0);
@@ -24,6 +24,11 @@ export const    HeroSection = () => {
 
   return (
     <section className="relative min-h-screen w-full flex items-center justify-center text-center overflow-hidden">
+      {/* SEO Headings - Visually Hidden */}
+      <div className="sr-only">
+        <h1>Premium 2 BHK Flats in Nagpur – Mangalmurti Residency</h1>
+        <h2>Trusted Real Estate Developer in Nagpur</h2>
+      </div>
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <video
           ref={videoRef}
@@ -52,7 +57,7 @@ export const    HeroSection = () => {
         >
           <div className="inline-block overflow-hidden  text-white hero-showup">
             <h2 className="inline-block italic font-black tracking-wide">
-            Affordable & Mid Segment
+              Affordable & Mid Segment
             </h2>
           </div>
           <br />

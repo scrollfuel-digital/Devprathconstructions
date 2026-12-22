@@ -62,12 +62,20 @@ export default function Blog() {
 
   return (
     <div className="bg-[#FAF7F2] text-[#1F1E1C] font-body min-h-screen overflow-x-hidden">
+
+
+      {/* SEO Headings - Visually Hidden */}
+      <div className="sr-only">
+        <h1>Real Estate Blogs and Property Guides in Nagpur</h1>
+        <h2>Latest Real Estate Blogs</h2>
+      </div>
+
       {/* Hero & Header Section */}
       <section className="pt-22 sm:pt-26 pb-5 sm:pb-6 border-b border-[#B9935A]/20 bg-[#FAF7F2]">
         <div className="w-full max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] mb-3 sm:mb-4">
+          <h3 className="text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] mb-3 sm:mb-4">
             Insights &amp; <span className="font-bold text-brand-primary">Inspirations.</span>
-          </h1>
+          </h3>
 
           <p className="text-base sm:text-lg text-muted font-light max-w-3xl leading-relaxed mb-5 pb-8 sm:mb-6">
             Expert guidance on real estate trends, infrastructure developments, market comparisons, and RERA compliance &mdash; curated by the Devprath Constructions team.
@@ -76,7 +84,7 @@ export default function Blog() {
           {/* Search & Articles Count */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-[#B9935A]/20">
             <p className="text-xs uppercase !tracking-[0.12em] text-[#8F6E3B] font-semibold">
-              All <span> Articles</span> <span className="text-brand-primary !font-bold"> ({totalCount})</span>  
+              All <span> Articles</span> <span className="text-brand-primary !font-bold"> ({totalCount})</span>
             </p>
 
             <div className="relative w-full sm:w-72 lg:w-80">
@@ -134,11 +142,10 @@ export default function Blog() {
                           onClick={() => handlePageChange(i)}
                           aria-label={`Go to page ${i + 1}`}
                           aria-current={currentPage === i ? "page" : undefined}
-                          className={`w-8 h-8 sm:w-9 sm:h-9 text-xs font-semibold transition-all cursor-pointer flex items-center justify-center ${
-                            currentPage === i
+                          className={`w-8 h-8 sm:w-9 sm:h-9 text-xs font-semibold transition-all cursor-pointer flex items-center justify-center ${currentPage === i
                               ? "bg-[#B9935A] text-[#FAF7F2] shadow-xs"
                               : "bg-[#F2EDE4] text-[#1F1E1C] hover:bg-[#E8E3D9]"
-                          }`}
+                            }`}
                         >
                           {i + 1}
                         </button>

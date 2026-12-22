@@ -61,6 +61,12 @@ export const chunkBlogsIntoPages = (blogs = [], size = 5) => {
 
 // 2. Cache-first load + background sync (deletes old storage, renders new)
 export async function loadBlogsWithCacheSync(onUpdate) {
+  const isHardRefresh = !sessionStorage.getItem("blogs_session_loaded");
+  if (isHardRefresh) {
+    localStorage.removeItem(BLOG_STORAGE_KEY);
+    sessionStorage.setItem("blogs_session_loaded", "1");
+  }
+
   const cached = getStoredBlogs();
   const fetchFresh = async () => {
     try {
