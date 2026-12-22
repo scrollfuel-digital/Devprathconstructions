@@ -11,9 +11,9 @@ export const seoData = {
         h1: "Premium 2 BHK Flats in Nagpur – Mangalmurti Residency",
         h2: "Trusted Real Estate Developer in Nagpur",
         imageAlt: [
-            "Premium 2 BHK Flats in Nagpur – Mangalmurti Residency",
-            "Devprath Constructions Residential Project in Nagpur",
-            "Real Estate Developer in Nagpur – Devprath Constructions",
+            "Mangalmurti Residency – 2 BHK Flats in Nagpur by Devprath Constructions",
+            "Grand Living Lounge – Mangalmurti Residency 2 BHK Flat Nagpur",
+            "Modular Kitchen – Mangalmurti Residency Flat in Wardha Road Nagpur",
         ],
     },
 
@@ -26,8 +26,8 @@ export const seoData = {
         h1: "About Devprath Constructions LLP – Real Estate Developer in Nagpur",
         h2: "Building Trust Through Quality Construction",
         imageAlt: [
-            "Devprath Constructions LLP Nagpur",
-            "Quality Residential Construction by Devprath Constructions",
+            "Devprath Constructions LLP – Real Estate Developer in Nagpur Since 2018",
+            "Mangalmurti Residency – Residential Project by Devprath Constructions Nagpur",
         ],
     },
 
@@ -41,8 +41,16 @@ export const seoData = {
         h1: "Affordable 2 BHK Flats in Wardha Road, Nagpur",
         h2: "About Mangalmurti Residency",
         imageAlt: [
-            "Mangalmurti Residency 2 BHK Flats in Nagpur",
-            "Residential Project at Parsodi Wardha Road Nagpur",
+            "Mangalmurti Residency – 2 BHK Flats in Wardha Road Nagpur by Devprath Constructions",
+            "Wing A Floor Plan – Mangalmurti Residency 2 BHK Flat Nagpur",
+            "Wing B and C Floor Plan – Mangalmurti Residency Wardha Road Nagpur",
+            "Double-Height Entrance Lobby – Mangalmurti Residency Nagpur",
+            "Landscaped Podium and Pool Deck – Mangalmurti Residency Nagpur",
+            "Resident Clubhouse and Recreation Area – Mangalmurti Residency Nagpur",
+            "Gym Facility – Township Amenity at Mangalmurti Residency Nagpur",
+            "Carrom Sports Area – Township Amenity at Mangalmurti Residency",
+            "Swimming Pool – Township Amenity at Mangalmurti Residency Wardha Road",
+            "Clubhouse View – Mangalmurti Residency Township Nagpur",
         ],
     },
 

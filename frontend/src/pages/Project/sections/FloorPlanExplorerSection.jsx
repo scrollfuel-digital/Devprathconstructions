@@ -6,6 +6,8 @@ import { PROJECT_OVERVIEW, PHASES_DATA } from '../../../constants/phasesData';
 import sideViewImg from '../../../assets/Project/mangalmurti_2.png';
 import topViewImg from "../../../assets/home page/who_are_we.jpg";
 
+import { getSEOData } from '../../../data/seoData.js';
+
 const PHASE_IMAGES = {
   phase1: sideViewImg,
   phase2_3: topViewImg,
@@ -23,6 +25,8 @@ const ENRICHED_PHASES = PHASES_DATA.map((phase) => {
 export default function FloorPlanExplorerSection() {
   const [activePhaseId, setActivePhaseId] = useState(ENRICHED_PHASES[0]?.id || 'phase1');
   const shouldReduceMotion = useReducedMotion();
+  const seo = getSEOData("/project/mangalmurti-residency");
+  const phaseImageAlts = [seo?.imageAlt?.[1], seo?.imageAlt?.[2]];
 
   const activePhase =
     ENRICHED_PHASES.find((p) => p.id === activePhaseId) || ENRICHED_PHASES[0];
@@ -115,7 +119,7 @@ export default function FloorPlanExplorerSection() {
                 <div className="relative overflow-clip w-full h-[320px] sm:h-[420px] lg:h-[480px] bg-[#F2EDE4] group">
                   <img
                     src={activePhase.image}
-                    alt={activePhase.title}
+                    alt={phaseImageAlts[ENRICHED_PHASES.findIndex(p => p.id === activePhase.id)] ?? activePhase.title}
                     className="revealing-image w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                     loading="lazy"
                   />

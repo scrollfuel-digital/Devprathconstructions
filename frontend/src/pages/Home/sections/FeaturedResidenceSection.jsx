@@ -5,7 +5,7 @@ import grandLivingLounge from "../../../assets/home page/grand_living_lounge.jpg
 import ketchen from "../../../assets/home page/kitchen.JPG";
 import CTAButton from "../../../components/common/CTAButton";
 import ScrollReveal from "@/components/common/ScrollReveal";
-
+import { getSEOData } from "../../../data/seoData.js";
 /**
  * Section 5: Featured Project — Mangalmurti Residency
  * Asymmetric centerpiece on soft cream background with cinematic exterior
@@ -13,7 +13,7 @@ import ScrollReveal from "@/components/common/ScrollReveal";
  */
 export const FeaturedProjectSection = () => {
   const shouldReduceMotion = useReducedMotion();
-
+  const seo = getSEOData("/");
   const projectSpecs = [
     { label: "Location", value: "Parsodi, Wardha Road, Nagpur" },
     { label: "Type", value: "Residential & 2BHK Micro-Township" },
@@ -69,7 +69,7 @@ export const FeaturedProjectSection = () => {
               <div className="w-full h-[380px] sm:h-[500px] lg:h-[600px] overflow-clip">
                 <img
                   src={mangalmurtiElevation}
-                  alt="Mangalmurti Residency Exterior Elevation"
+                  alt={seo?.imageAlt?.[0] ?? "Mangalmurti Residency 2 BHK Flats Nagpur"}
                   className=" w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                 />
               </div>
@@ -131,7 +131,7 @@ export const FeaturedProjectSection = () => {
                   <div className="relative group overflow-clip h-[160px] sm:h-[200px] mb-2.5 bg-[#FAF7F2]">
                     <img
                       src={grandLivingLounge}
-                      alt="Mangalmurti Living Space"
+                      alt={seo?.imageAlt?.[1] ?? "Grand Living Lounge – Mangalmurti Residency"}
                       className="revealing-image w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-[#1F1E1C]/10 transition-opacity duration-300 group-hover:opacity-0" />
@@ -148,7 +148,7 @@ export const FeaturedProjectSection = () => {
                   <div className="relative group overflow-clip h-[160px] sm:h-[200px] mb-2.5 bg-[#FAF7F2]">
                     <img
                       src={ketchen}
-                      alt="Modular Kitchen"
+                      alt={seo?.imageAlt?.[2] ?? "Modular Kitchen – Mangalmurti Residency Nagpur"}
                       className="revealing-image w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-[#1F1E1C]/10 transition-opacity duration-300 group-hover:opacity-0" />

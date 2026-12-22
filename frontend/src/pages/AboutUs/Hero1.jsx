@@ -2,9 +2,11 @@ import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import backgroundImage from "../../assets/home page/background_image.png";
 import heroImage from "../../assets/AboutUsImg/mmr7.png";
+import { getSEOData } from "../../data/seoData.js";
 
 export default function Hero() {
   const shouldReduce = useReducedMotion();
+  const seo = getSEOData("/about-us");
 
   const fadeIn = {
     hidden: { opacity: 0, y: shouldReduce ? 0 : 16 },
@@ -89,7 +91,7 @@ reflects our approach towards comfortable living and well-planned homes
       >
         <img
           src={heroImage}
-          alt="Premium residential interior"
+          alt={seo?.imageAlt?.[1] ?? "Mangalmurti Residency – Premium Residential Project Nagpur"}
           className="block aspect-[21/9] w-full object-cover object-center"
           fetchPriority="high"
           decoding="async"
