@@ -22,6 +22,8 @@ function setMetaTag(attribute, key, content) {
 export function updateSEO(pathname = window.location.pathname) {
     const page = getSEOData(pathname);
 
+    if (!page) return;
+
     // Page title
     document.title = page.title;
 

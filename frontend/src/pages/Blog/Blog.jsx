@@ -8,13 +8,13 @@ import {
   chunkBlogsIntoPages,
 } from "../../constants/blogData";
 import BlogCard from "./BlogCard";
-
+import { getSEOData } from "../../data/seoData.js";
 export default function Blog() {
   const [apiBlogs, setApiBlogs] = useState(() => getStoredBlogs());
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(0);
   const articlesTopRef = useRef(null);
-
+  const seo = getSEOData("/blog");
   // Background fetch actual API without blocking UI (Page 1 old_blogs renders immediately)
   useEffect(() => {
     loadBlogsWithCacheSync((fresh) => {
@@ -66,8 +66,8 @@ export default function Blog() {
 
       {/* SEO Headings - Visually Hidden */}
       <div className="sr-only">
-        <h1>Real Estate Blogs and Property Guides in Nagpur</h1>
-        <h2>Latest Real Estate Blogs</h2>
+        <h1>{seo?.h1}</h1>
+        <h2>{seo?.h2}</h2>
       </div>
 
       {/* Hero & Header Section */}
@@ -143,8 +143,8 @@ export default function Blog() {
                           aria-label={`Go to page ${i + 1}`}
                           aria-current={currentPage === i ? "page" : undefined}
                           className={`w-8 h-8 sm:w-9 sm:h-9 text-xs font-semibold transition-all cursor-pointer flex items-center justify-center ${currentPage === i
-                              ? "bg-[#B9935A] text-[#FAF7F2] shadow-xs"
-                              : "bg-[#F2EDE4] text-[#1F1E1C] hover:bg-[#E8E3D9]"
+                            ? "bg-[#B9935A] text-[#FAF7F2] shadow-xs"
+                            : "bg-[#F2EDE4] text-[#1F1E1C] hover:bg-[#E8E3D9]"
                             }`}
                         >
                           {i + 1}

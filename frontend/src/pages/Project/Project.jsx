@@ -6,8 +6,9 @@ import CuratedGallerySection from './sections/CuratedGallerySection';
 import { FinalContactSection } from '../../components/common/FinalContactSection';
 import CompletedProjectsSection from "./sections/CompletedProjectsSection";
 import Rera from "./sections/Rera";
-
+import { getSEOData } from "../../data/seoData.js";
 export default function Project() {
+  const seo = getSEOData("/project/mangalmurti-residency");
   return (
     <div
       id="ongoing-project"
@@ -17,11 +18,11 @@ export default function Project() {
       {/* SEO Headings - Visually Hidden */}
       <div className="sr-only">
         <h1>
-          Affordable 2 BHK Flats in Wardha Road, Nagpur
+          {seo?.h1}
         </h1>
 
         <h2>
-          About Mangalmurti Residency
+          {seo?.h2}
         </h2>
       </div>
 

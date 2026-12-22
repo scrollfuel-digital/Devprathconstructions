@@ -1,7 +1,9 @@
 import React, { useRef, useState } from "react";
 import heroVideo from "../../../assets/videos/home_page_hero.mp4";
 import heroposter from "../../../assets/home page/home_hero-poster.png";
+import { getSEOData } from "../../../data/seoData.js";
 export const HeroSection = () => {
+  const seo = getSEOData("/");
   const videoRef = useRef(null);
   const lastTimeRef = useRef(0);
   const [cycleKey, setCycleKey] = useState(0);
@@ -26,8 +28,8 @@ export const HeroSection = () => {
     <section className="relative min-h-screen w-full flex items-center justify-center text-center overflow-hidden">
       {/* SEO Headings - Visually Hidden */}
       <div className="sr-only">
-        <h1>Premium 2 BHK Flats in Nagpur – Mangalmurti Residency</h1>
-        <h2>Trusted Real Estate Developer in Nagpur</h2>
+        <h1>{seo?.h1}</h1>
+        <h2>{seo?.h2}</h2>
       </div>
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <video
@@ -48,25 +50,22 @@ export const HeroSection = () => {
         key={cycleKey}
         className="relative z-10 w-full max-w-5xl mx-auto px-6 sm:px-8 lg:px-10 flex flex-col items-center justify-center text-center"
       >
-        <h2
+        <div
           className="font-display font-serif tracking-tight leading-none"
-          style={{
-            fontSize: "clamp(1rem, 1.8vw, 1.5rem)",
-            // textShadow: "0 1px 2px rgba(0,0,0,0.55), 0 0 1px rgba(0,0,0,0.4)",
-          }}
+          style={{ fontSize: "clamp(1rem, 3.8vw, 2.5rem)" }}
         >
-          <div className="inline-block overflow-hidden  text-white hero-showup">
-            <h2 className="inline-block italic font-black tracking-wide">
-              Affordable & Mid Segment
-            </h2>
+          <div className="inline-block overflow-hidden text-white hero-reveal">
+            <span className="inline-block font-black hero-slidein tracking-wide pb-2">
+              Affordable &amp; Mid Segment
+            </span>
           </div>
           <br />
           <div className="inline-block overflow-hidden text-white hero-reveal">
-            <h2 className="inline-block  font-black hero-slidein tracking-wide">
-              2 & 3 BHK Flats
-            </h2>
+            <span className="inline-block font-black hero-slidein tracking-wide">
+                2 &amp; 3 BHK Flats
+            </span>
           </div>
-        </h2>
+        </div>
       </div>
     </section>
   );

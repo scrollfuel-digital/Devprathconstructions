@@ -5,9 +5,9 @@ import { CONTACT_CHANNELS } from "../../constants/contactData";
 import ContactMap from "./components/ContactMap";
 import ContactForm from "./components/ContactForm";
 import CTAButton from "../../components/common/CTAButton";
-
+import { getSEOData } from "../../data/seoData.js";
 export default function Contact() {
-
+  const seo = getSEOData("/contact");
   const quickContactItems = [
     {
       id: "email",
@@ -42,6 +42,10 @@ export default function Contact() {
 
   return (
     <div className="bg-[#FAF7F2] text-[#1F1E1C] font-body min-h-screen selection:bg-[#B9935A] selection:text-white">
+      {/* SEO Headings - Visually Hidden */}
+      <div className="sr-only">
+        <h1>{seo?.h1}</h1>
+      </div>
       {/* SECTION 1 — HERO HEADER BANNER */}
       <section className="pt-36 sm:pt-44 pb-14 sm:pb-20 border-b border-[#B9935A]/20 bg-[#FAF7F2]">
         <div className="w-full max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
@@ -49,9 +53,9 @@ export default function Contact() {
             <span className="arch-eyebrow text-center mb-4">
               Contact Devprath
             </span>
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] mb-6">
+            <h2 className="text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] mb-6">
               We Design <span className="font-bold text-brand-primary">Your Vision</span>
-            </h1>
+            </h2>
             <p className="text-base sm:text-lg text-muted font-light leading-relaxed">
               From thoughtful architectural planning to personalized design consultations, we help you envision a home that reflects your lifestyle, aspirations, and individuality. Our expertise lies in architecture that transforms your ideas into meaningful living spaces.
             </p>
