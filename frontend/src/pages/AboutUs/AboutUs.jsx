@@ -2,7 +2,8 @@ import React from "react";
 import Hero from "./Hero1";
 import { AboutIntro, MissionVisionSection } from "./AboutInfo";
 import LeadershipSection from "./LeadershipSection";
-import { getSEOData } from "../../data/seoData.js";
+import RecognitionTeamSection from "./RecognitionTeamSection";
+
 export default function About() {
     const seo = getSEOData("/about-us");
     return (
@@ -16,7 +17,9 @@ export default function About() {
 
             <Hero />
             <AboutIntro />
+            {/* <VisionarySection /> */}
             <LeadershipSection />
+            <RecognitionTeamSection />
             <MissionVisionSection />
 
         </div>
