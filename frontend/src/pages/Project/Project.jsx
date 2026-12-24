@@ -4,26 +4,28 @@ import FloorPlanExplorerSection from './sections/FloorPlanExplorerSection';
 import AmenitiesCarouselSection from './sections/AmenitiesCarouselSection';
 import CuratedGallerySection from './sections/CuratedGallerySection';
 import { FinalContactSection } from '../../components/common/FinalContactSection';
-import CompletedProjectsSection from "./sections/CompletedProjectsSection"
-import Rera from "./sections/Rera"
-/**
- * =============================================================================
- * PROJECT PAGE (Project.jsx) — DEVPRATH CONSTRUCTION LLP
- * Deep-dive architectural showcase for Mangalmurti Residency:
- * 1. HeroSection: Fullscreen exterior elevation of Mangalmurti Residency
- * 2. FloorPlanExplorerSection: Interactive tabbed unit configuration switcher
- * 3. AmenitiesCarouselSection: Horizontal-scroll 4:3 architectural carousel
- * 4. CuratedGallerySection: Asymmetrical edge-to-edge gallery with 1.2s hover zoom
- * 5. TechnicalSpecificationsSection: Minimalist 2-column engineering specs grid
- * 6. Direct Advisory Consultation Banner
- * =============================================================================
- */
+import CompletedProjectsSection from "./sections/CompletedProjectsSection";
+import Rera from "./sections/Rera";
+import { getSEOData } from "../../data/seoData.js";
 export default function Project() {
+  const seo = getSEOData("/project/mangalmurti-residency");
   return (
     <div
       id="ongoing-project"
       className="bg-[#FAF7F2] text-[#1F1E1C] font-body overflow-x-clip min-h-screen"
     >
+
+      {/* SEO Headings - Visually Hidden */}
+      <div className="sr-only">
+        <h1>
+          {seo?.h1}
+        </h1>
+
+        <h2>
+          {seo?.h2}
+        </h2>
+      </div>
+
       {/* 1. FULLSCREEN ARCHITECTURAL HERO */}
       <HeroSection />
 
@@ -33,16 +35,13 @@ export default function Project() {
       {/* 3. HORIZONTAL-SCROLL AMENITIES CAROUSEL */}
       <AmenitiesCarouselSection />
 
-      {/* 4. CURATED ARCHITECTURAL GALLERY (ASYMMETRICAL EDGE-TO-EDGE) */}
+      {/* 4. CURATED ARCHITECTURAL GALLERY */}
       <CuratedGallerySection />
-
-      {/* 4. MINIMALIST 2-COLUMN TECHNICAL SPECIFICATIONS GRID */}
-      {/* <TechnicalSpecificationsSection /> */}
 
       <CompletedProjectsSection />
 
-      <Rera/>
-      
+      <Rera />
+
       {/* 5. SITE VISIT & CONSULTATION BANNER */}
       <FinalContactSection
         headingLead="Plan Your Visit to"

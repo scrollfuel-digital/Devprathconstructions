@@ -5,33 +5,33 @@
 
 export const NAV_LINKS = [
   { id: 1, title: "Home", path: "/" },
-  { id: 2, title: "About", path: "/about-us" },
+  { id: 2, title: "About", path: "/about-us/" },
   {
     id: 3,
     title: "Projects",
-    path: "/projects",
+    path: "/projects/",
     children: [
       {
         id: "p-mangalmurti",
         title: "Mangalmurti Residency Project",
-        path: "/project/mangalmurti-residency",
+        path: "/project/mangalmurti-residency/",
       },
     ],
   },
-  { id: 5, title: "Blog", path: "/blog" },
+  { id: 5, title: "Blog", path: "/blog/" },
 ];
 
 export const FOOTER_QUICK_LINKS = [
   { id: "q-1", title: "Home", path: "/" },
-  { id: "q-2", title: "Projects", path: "/projects" },
-  { id: "q-3", title: "About Us", path: "/about-us" },
-  { id: "q-6", title: "Blogs", path: "/blog" },
-  { id: "q-5", title: "Contact Us", path: "/contact" },
+  { id: "q-2", title: "Projects", path: "/projects/" },
+  { id: "q-3", title: "About Us", path: "/about-us/" },
+  { id: "q-6", title: "Blogs", path: "/blog/" },
+  { id: "q-5", title: "Contact Us", path: "/contact/" },
 ];
 
 export const FOOTER_LANDMARK_PROJECTS = [
-  { id: "p-1", title: "Mangalmurti Residency (Nagpur)", path: "/projects" },
-  { id: "p-2", title: "Commercial Outlets", path: "/projects#phases" },
-  { id: "p-3", title: "Luxury 2BHK Homes", path: "/projects#phases" },
+  { id: "p-1", title: "Mangalmurti Residency (Nagpur)", path: "/projects/" },
+  { id: "p-2", title: "Commercial Outlets", path: "/projects/#phases" },
+  { id: "p-3", title: "Luxury 2BHK Homes", path: "/projects/#phases" },
 ];
 

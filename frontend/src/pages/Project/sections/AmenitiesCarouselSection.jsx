@@ -6,6 +6,8 @@ import carromImg from '../../../assets/Township Features/carrom_sport.png';
 import poolImg from '../../../assets/Township Features/swimming_pool_persons.png';
 import clubhouseImg from '../../../assets/Township Features/Clubhouse_view.jpg';
 
+import { getSEOData } from '../../../data/seoData.js';
+
 const AMENITIES_DATA = [
   { id: 'gym', label: 'Gym', image: gymImg },
   { id: 'carrom', label: 'Carrom', image: carromImg },
@@ -15,6 +17,7 @@ const AMENITIES_DATA = [
 
 export default function AmenitiesCarouselSection() {
   const scrollContainerRef = useRef(null);
+  const seo = getSEOData("/project/mangalmurti-residency");
 
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -129,7 +132,7 @@ export default function AmenitiesCarouselSection() {
               <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#F2EDE4] border border-[#B9935A]/20">
                 <img
                   src={amenity.image}
-                  alt={amenity.label}
+                  alt={seo?.imageAlt?.[AMENITIES_DATA.findIndex(a => a.id === amenity.id) + 6] ?? amenity.label}
                   className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transform-none"
                   loading="lazy"
                 />

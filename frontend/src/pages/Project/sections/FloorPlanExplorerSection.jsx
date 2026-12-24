@@ -6,6 +6,8 @@ import { PROJECT_OVERVIEW, PHASES_DATA } from '../../../constants/phasesData';
 import sideViewImg from '../../../assets/Project/mangalmurti_2.png';
 import topViewImg from "../../../assets/home page/who_are_we.jpg";
 
+import { getSEOData } from '../../../data/seoData.js';
+
 const PHASE_IMAGES = {
   phase1: sideViewImg,
   phase2_3: topViewImg,
@@ -23,6 +25,8 @@ const ENRICHED_PHASES = PHASES_DATA.map((phase) => {
 export default function FloorPlanExplorerSection() {
   const [activePhaseId, setActivePhaseId] = useState(ENRICHED_PHASES[0]?.id || 'phase1');
   const shouldReduceMotion = useReducedMotion();
+  const seo = getSEOData("/project/mangalmurti-residency");
+  const phaseImageAlts = [seo?.imageAlt?.[1], seo?.imageAlt?.[2]];
 
   const activePhase =
     ENRICHED_PHASES.find((p) => p.id === activePhaseId) || ENRICHED_PHASES[0];
@@ -52,12 +56,12 @@ export default function FloorPlanExplorerSection() {
 
           {/* Editorial Opener Block with Balanced Vertical Rhythm */}
           <ScrollReveal>
-            <div className="max-w-3xl">
+            <div className="max-w-7xl">
               <span className="arch-eyebrow mb-3 sm:mb-4">
                 Carefully Planned Micro-Township
               </span>
               <h2 className="text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] mb-5 sm:mb-6">
-                Phases &amp; <span className="font-bold text-brand-primary">Living Spaces.</span>
+                 2 BHK Flats in <span className="font-bold text-brand-primary">Wardha Road, Nagpur</span>
               </h2>
               {/* <p className="text-base sm:text-lg text-muted font-light leading-relaxed"> */}
               <p className="mx-auto mt-5 font-sans text-sm text-justify font-bold leading-relaxed text-text-light sm:mt-10 text-pretty">
@@ -115,7 +119,7 @@ export default function FloorPlanExplorerSection() {
                 <div className="relative overflow-clip w-full h-[320px] sm:h-[420px] lg:h-[480px] bg-[#F2EDE4] group">
                   <img
                     src={activePhase.image}
-                    alt={activePhase.title}
+                    alt={phaseImageAlts[ENRICHED_PHASES.findIndex(p => p.id === activePhase.id)] ?? activePhase.title}
                     className="revealing-image w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                     loading="lazy"
                   />

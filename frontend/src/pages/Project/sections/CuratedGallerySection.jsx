@@ -4,6 +4,8 @@ import lobbyImg from '../../../assets/Project/hero.png';
 import poolDeckImg from '../../../assets/Township Features/Pool_deck (1).jpg';
 import clubhouseImg from '../../../assets/Township Features/Clubhouse_view.jpg';
 
+import { getSEOData } from '../../../data/seoData.js';
+
 export const GALLERY_ITEMS = [
   {
     id: 'entrance-lobby',
@@ -30,6 +32,7 @@ export const GALLERY_ITEMS = [
 
 export default function CuratedGallerySection() {
   const [selectedPhoto, setSelectedPhoto] = useState(null);
+  const seo = getSEOData("/project/mangalmurti-residency");
 
   return (
     <section id="gallery" className="py-10 sm:py-14 lg:py-16 bg-[#F2EDE4] border-t border-[#B9935A]/20 relative">
@@ -53,7 +56,7 @@ export default function CuratedGallerySection() {
               <div className="relative overflow-hidden w-full h-full bg-[#FAF7F2] border border-[#B9935A]/20">
                 <img
                   src={item.image}
-                  alt={item.title}
+                  alt={seo?.imageAlt?.[GALLERY_ITEMS.findIndex(g => g.id === item.id) + 3] ?? item.title}
                   className="w-full h-full object-cover object-center transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
                   loading="lazy"
                 />

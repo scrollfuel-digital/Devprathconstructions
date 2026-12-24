@@ -5,7 +5,7 @@ import grandLivingLounge from "../../../assets/home page/grand_living_lounge.jpg
 import ketchen from "../../../assets/home page/kitchen.JPG";
 import CTAButton from "../../../components/common/CTAButton";
 import ScrollReveal from "@/components/common/ScrollReveal";
-
+import { getSEOData } from "../../../data/seoData.js";
 /**
  * Section 5: Featured Project — Mangalmurti Residency
  * Asymmetric centerpiece on soft cream background with cinematic exterior
@@ -13,7 +13,7 @@ import ScrollReveal from "@/components/common/ScrollReveal";
  */
 export const FeaturedProjectSection = () => {
   const shouldReduceMotion = useReducedMotion();
-
+  const seo = getSEOData("/");
   const projectSpecs = [
     { label: "Location", value: "Parsodi, Wardha Road, Nagpur" },
     { label: "Type", value: "Residential & 2BHK Micro-Township" },
@@ -29,13 +29,14 @@ export const FeaturedProjectSection = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 border-b border-black/15 pb-8">
           <ScrollReveal>
             <span className="arch-eyebrow mb-2">
-              Featured Development
+              FEATURED RESIDENTIAL PROJECT
             </span>
-            <h2 className="text-4xl sm:text-6xl lg:text-7xl">
-              Mangalmurti{" "}
+            <h2 className="text-xl sm:text-xl lg:text-xl">
+              Mangalmurti  Residency - {" "}
               <span className="font-bold text-brand-maroon">
-                Residency
+               2 BHK Flats in Nagpur
               </span>
+
             </h2>
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center border border-brand-maroon/30 bg-brand-maroon/5 px-3 py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.15em] text-brand-maroon">
@@ -68,7 +69,7 @@ export const FeaturedProjectSection = () => {
               <div className="w-full h-[380px] sm:h-[500px] lg:h-[600px] overflow-clip">
                 <img
                   src={mangalmurtiElevation}
-                  alt="Mangalmurti Residency Exterior Elevation"
+                  alt={seo?.imageAlt?.[0] ?? "Mangalmurti Residency 2 BHK Flats Nagpur"}
                   className=" w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                 />
               </div>
@@ -113,7 +114,12 @@ export const FeaturedProjectSection = () => {
               </h3> */}
               <ScrollReveal>
                 <p className="font-body text-sm text-justify !text-text-light !font-semibold leading-relaxed">
-                  Mangalmurti Residency is a residential project by Devprath Constructions LLP offering thoughtfully designed homes for modern families. Crafted with contemporary architecture and efficient layouts, every apartment provides spacious living areas, excellent natural light, ventilation, and premium finishes.
+                  Looking for a 2 or 3 BHK flat in Nagpur? Mangalmurti Residency by Devprath Constructions LLP offers thoughtfully
+                  designed residential apartments at Parsodi, Wardha Road, Nagpur.
+                  Designed for modern family living, this residential project features contemporary architecture, spacious living areas,
+                  well-planned layouts and quality finishes. If you are searching for a 2 or 3 BHK flat in Nagpur, Mangalmurti
+                  Residency brings together comfortable living spaces with essential lifestyle amenities and convenient connectivity to key destinations.
+                  Explore the project to discover its apartment details, amenities, floor plans and location.
                 </p>
               </ScrollReveal>
             </motion.div>
@@ -125,7 +131,7 @@ export const FeaturedProjectSection = () => {
                   <div className="relative group overflow-clip h-[160px] sm:h-[200px] mb-2.5 bg-[#FAF7F2]">
                     <img
                       src={grandLivingLounge}
-                      alt="Mangalmurti Living Space"
+                      alt={seo?.imageAlt?.[1] ?? "Grand Living Lounge – Mangalmurti Residency"}
                       className="revealing-image w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-[#1F1E1C]/10 transition-opacity duration-300 group-hover:opacity-0" />
@@ -142,7 +148,7 @@ export const FeaturedProjectSection = () => {
                   <div className="relative group overflow-clip h-[160px] sm:h-[200px] mb-2.5 bg-[#FAF7F2]">
                     <img
                       src={ketchen}
-                      alt="Modular Kitchen"
+                      alt={seo?.imageAlt?.[2] ?? "Modular Kitchen – Mangalmurti Residency Nagpur"}
                       className="revealing-image w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-[#1F1E1C]/10 transition-opacity duration-300 group-hover:opacity-0" />

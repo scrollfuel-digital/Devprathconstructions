@@ -21,7 +21,7 @@ export default function BlogCard({ post, index = 0, variant = "editorial" }) {
         <div>
           {/* Proportional Image Container - Using object-contain to prevent cropping */}
           <div className="relative overflow-hidden w-full aspect-[3/2] bg-[#E8E3D9]">
-            <Link to={`/blog/${post.slug}`} className="block w-full h-full flex items-center justify-center">
+            <Link to={`/blog/${post.slug}/`} className="block w-full h-full flex items-center justify-center">
               <img
                 src={post.image}
                 alt={post.title}
@@ -50,7 +50,7 @@ export default function BlogCard({ post, index = 0, variant = "editorial" }) {
             </div>
 
             <h3 className="text-base sm:text-lg font-serif font-medium leading-snug group-hover:text-[#8F6E3B] transition-colors duration-300 line-clamp-2 mb-3">
-              <Link to={`/blog/${post.slug}`}>{post.title}</Link>
+              <Link to={`/blog/${post.slug}/`}>{post.title}</Link>
             </h3>
 
             <div className="bg-[#F2EDE4] border border-[#B9935A]/30 border-l-2 border-l-[#B9935A] p-3.5 mb-4">
@@ -63,7 +63,7 @@ export default function BlogCard({ post, index = 0, variant = "editorial" }) {
 
         <div className="p-5 pt-0">
           <Link
-            to={`/blog/${post.slug}`}
+            to={`/blog/${post.slug}/`}
             className="inline-flex items-center gap-2 font-body text-xs font-semibold uppercase tracking-[0.2em] text-[#B9935A] hover:text-[#8F6E3B] transition-colors duration-300"
           >
             <span>Read More</span>
@@ -120,8 +120,8 @@ export default function BlogCard({ post, index = 0, variant = "editorial" }) {
           )}
         </div>
 
-        <h3 className="text-lg sm:text-xl lg:text-2xl font-serif font-medium tracking-tight leading-snug transition-colors duration-300 hover:text-[#8F6E3B]">
-          <Link to={`/blog/${post.slug}`}>{post.title}</Link>
+          <h3 className="text-lg sm:text-xl lg:text-2xl font-serif font-medium tracking-tight leading-snug transition-colors duration-300 hover:text-[#8F6E3B]">
+          <Link to={`/blog/${post.slug}/`}>{post.title}</Link>
         </h3>
       </motion.div>
 
@@ -134,7 +134,7 @@ export default function BlogCard({ post, index = 0, variant = "editorial" }) {
           // Changed to object-contain with a slightly darker neutral background so image bounds are clear
           className="relative w-full aspect-[3/2] overflow-hidden bg-[#E8E3D9]"
         >
-          <Link to={`/blog/${post.slug}`} className="block w-full h-full group flex items-center justify-center">
+          <Link to={`/blog/${post.slug}/`} className="block w-full h-full group flex items-center justify-center">
             <img
               src={post.image}
               alt={post.title}
@@ -162,7 +162,7 @@ export default function BlogCard({ post, index = 0, variant = "editorial" }) {
           </p>
 
           <div>
-            <CTAButton to={`/blog/${post.slug}`} label="Read More" />
+            <CTAButton to={`/blog/${post.slug}/`} label="Read More" />
           </div>
         </motion.div>
       </div>

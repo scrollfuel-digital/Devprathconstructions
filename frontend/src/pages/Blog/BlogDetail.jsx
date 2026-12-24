@@ -49,7 +49,7 @@ export default function BlogDetail() {
           </p>
           <button
             type="button"
-            onClick={() => navigate("/blog")}
+            onClick={() => navigate("/blog/")}
             className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#B9935A] text-[#FAF7F2] hover:bg-[#8F6E3B] transition-colors text-xs font-semibold uppercase tracking-[0.2em] cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" /> Back to Articles
@@ -88,7 +88,7 @@ export default function BlogDetail() {
         <div className="max-w-4xl mx-auto mb-6 sm:mb-8">
           <button
             type="button"
-            onClick={() => navigate("/blog")}
+            onClick={() => navigate("/blog/")}
             aria-label="Back to blogs"
             className="inline-flex items-center gap-2.5 font-body text-xs font-semibold uppercase tracking-[0.2em] text-[#6D675E] hover:text-[#B9935A] transition-colors cursor-pointer group"
           >

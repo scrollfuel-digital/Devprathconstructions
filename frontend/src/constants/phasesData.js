@@ -6,7 +6,7 @@ export const PROJECT_OVERVIEW = {
   title: 'Mangalmurti Residency',
   subtitle: 'Parsodi, Wardha Road, Nagpur',
   description:
-    'Nestled in the tranquil surroundings of Parsodi, Wardha Road, Nagpur, Mangalmurti Residency is a meticulously planned micro township designed to elevate your lifestyle. With three distinct phases, it promises a perfect blend of commercial vibrancy and residential luxury.',
+    'Mangalmurti Residency is a residential project by Devprath Constructions LLP, offering thoughtfully designed homes for modern families. Located at Parsodi, Wardha Road, Nagpur, this project brings together contemporary architecture, spacious living areas and comfortable lifestyle features. If you are looking for a 2 or 3 BHK flat in Wardha Road, Nagpur, Mangalmurti Residency offers well-planned residential spaces designed to provide comfort, convenience and quality living. With carefully planned phases, residential spaces and convenient connectivity, it is an attractive choice for families looking for 2 BHK flats in Nagpur.',
   familyPromiseTagline:
     "Where Your Family's Dreams Flourish — modern comforts and natural serenity come together to create a haven for cherished family moments. Your dream home, crafted with love and care, awaits.",
 };
