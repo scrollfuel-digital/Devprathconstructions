@@ -3,7 +3,7 @@ import Hero from "./Hero1";
 import { AboutIntro, MissionVisionSection } from "./AboutInfo";
 import LeadershipSection from "./LeadershipSection";
 import RecognitionTeamSection from "./RecognitionTeamSection";
-
+import { getSEOData } from "../../data/seoData.js";
 export default function About() {
     const seo = getSEOData("/about-us");
     return (
